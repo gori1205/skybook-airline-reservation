@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyBook Admin Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .admin-container { max-width: 1200px; margin: auto; padding: 30px 20px; }
+        .admin-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; }
+        .admin-card { background:white; padding:22px; border-radius:14px; box-shadow:0 4px 15px #0001; }
+        .admin-form { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+        .admin-form input,.admin-form select { padding:11px; width:100%; box-sizing:border-box; }
+        .admin-card button { margin:5px 3px; padding:10px 15px; cursor:pointer; }
+        .records { background:white; padding:20px; border-radius:12px; overflow:auto; }
+        #adminMessage { margin:15px 0; font-weight:bold; }
+        pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+    </style>
+</head>
+<body>
+<header class="site-header">
+    <h2>SkyBook Admin Dashboard</h2>
+    <a href="/">Back to Home</a>
+</header>
+
+<main class="admin-container">
+    <h1>Admin Dashboard</h1>
+    <p>Manage flights, users and bookings.</p>
+    <p id="adminMessage" role="status"></p>
+
+    <div class="admin-grid">
+        <section class="admin-card">
+            <h3>Manage Flights</h3>
+            <button onclick="viewFlights()">View Flights</button>
+            <button onclick="showFlightForm()">Add New Flight</button>
+        </section>
+        <section class="admin-card">
+            <h3>Manage Users</h3>
+            <button onclick="loadData('/api/users')">View Users</button>
+        </section>
+        <section class="admin-card">
+            <h3>Manage Bookings</h3>
+            <button onclick="loadData('/api/bookings')">View All Bookings</button>
+        </section>
+    </div>
+
+    <section class="admin-card" id="flightFormSection" hidden style="margin-top:25px;">
+        <h2 id="formTitle">Add New Flight</h2>
+        <form id="flightForm" class="admin-form">
+            <input type="hidden" id="flightId">
+            <input id="flightNumber" placeholder="Flight number (e.g. AI102)" required>
+            <input id="airlineName" placeholder="Airline name" required>
+            <select id="sourceAirport" required><option value="">Loading airports...</option></select>
+            <select id="destinationAirport" required><option value="">Select destination</option></select>
+            <label>Departure time<input id="departureTime" type="datetime-local" required></label>
+            <label>Arrival time<input id="arrivalTime" type="datetime-local" required></label>
+            <input id="price" type="number" min="0.01" step="0.01" placeholder="Price" required>
+            <input id="totalSeats" type="number" min="1" placeholder="Total seats" required>
+            <button type="submit">Save Flight</button>
+            <button type="button" onclick="hideFlightForm()">Cancel</button>
+        </form>
+    </section>
+
+    <h2 style="margin-top:30px;">Records</h2>
+    <div class="records">
+        <pre id="adminResults">Choose an option above to view records.</pre>
+        <div id="flightActions"></div>
+    </div>
+</main>
+
+<script>
+const output = document.getElementById("adminResults");
+const message = document.getElementById("adminMessage");
+
+function notify(text, error = false) {
+    message.textContent = text;
+    message.style.color = error ? "red" : "green";
+}
+
+async function api(url, options = {}) {
+    const response = await fetch(url, {
+        credentials: "same-origin",
+        ...options,
+        headers: {
+            "Content-Type": "application/json",
+            ...(options.headers || {})
+        }
+    });
+    const text = await response.text();
+    let data;
+    try { data = text ? JSON.parse(text) : null; }
+    catch { data = text; }
+    if (!response.ok) {
+        throw new Error(data?.message || data?.error || `HTTP ${response.status}`);
+    }
+    return data;
+}
+
+async function loadData(endpoint) {
+    output.textContent = "Loading...";
+    document.getElementById("flightActions").innerHTML = "";
+    try {
+        const data = await api(endpoint);
+        output.textContent = JSON.stringify(data, null, 2);
+    } catch (error) {
+        output.textContent = error.message;
+    }
+}
+
+async function loadAirports() {
+    try {
+        const airports = await api("/api/airports");
+        ["sourceAirport", "destinationAirport"].forEach(id => {
+            const select = document.getElementById(id);
+            select.innerHTML = '<option value="">Select airport</option>';
+            airports.forEach(a => {
+                const option = document.createElement("option");
+                option.value = a.airportId;
+                option.textContent = `${a.airportCode} - ${a.airportName}`;
+                select.appendChild(option);
+            });
+        });
+    } catch (error) {
+        notify("Could not load airports: " + error.message, true);
+    }
+}
+
+function showFlightForm() {
+    document.getElementById("flightFormSection").hidden = false;
+    document.getElementById("formTitle").textContent = "Add New Flight";
+    document.getElementById("flightForm").reset();
+    document.getElementById("flightId").value = "";
+    window.scrollTo({ top: document.getElementById("flightFormSection").offsetTop, behavior: "smooth" });
+}
+
+function hideFlightForm() {
+    document.getElementById("flightFormSection").hidden = true;
+}
+
+function dateValue(value) {
+    return value ? value.slice(0, 16) : "";
+}
+
+async function editFlight(id) {
+    try {
+        const f = await api(`/api/flights/${id}`);
+        await loadAirports();
+        showFlightForm();
+        document.getElementById("formTitle").textContent = "Edit Flight";
+        document.getElementById("flightId").value = f.flightId;
+        document.getElementById("flightNumber").value = f.flightNumber;
+        document.getElementById("airlineName").value = f.airlineName;
+        document.getElementById("sourceAirport").value = f.sourceAirport.airportId;
+        document.getElementById("destinationAirport").value = f.destinationAirport.airportId;
+        document.getElementById("departureTime").value = dateValue(f.departureTime);
+        document.getElementById("arrivalTime").value = dateValue(f.arrivalTime);
+        document.getElementById("price").value = f.price;
+        document.getElementById("totalSeats").value = f.totalSeats;
+    } catch (error) {
+        notify(error.message, true);
+    }
+}
+
+async function deleteFlight(id) {
+    if (!confirm("Are you sure you want to delete this flight?")) return;
+    try {
+        await api(`/api/flights/${id}`, { method: "DELETE" });
+        notify("Flight deleted successfully!");
+        viewFlights();
+    } catch (error) {
+        notify(error.message, true);
+    }
+}
+
+async function viewFlights() {
+    try {
+        const flights = await api("/api/flights");
+        output.textContent = JSON.stringify(flights, null, 2);
+        const actions = document.getElementById("flightActions");
+        actions.innerHTML = "";
+        flights.forEach(f => {
+            const row = document.createElement("p");
+            const label = document.createElement("span");
+            label.textContent = `${f.flightNumber} — ${f.airlineName} `;
+            const edit = document.createElement("button");
+            edit.textContent = "Edit";
+            edit.onclick = () => editFlight(f.flightId);
+            const del = document.createElement("button");
+            del.textContent = "Delete";
+            del.onclick = () => deleteFlight(f.flightId);
+            row.append(label, edit, del);
+            actions.appendChild(row);
+        });
+    } catch (error) {
+        output.textContent = error.message;
+    }
+}
+
+document.getElementById("flightForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const id = document.getElementById("flightId").value;
+    const flight = {
+        flightNumber: document.getElementById("flightNumber").value.trim(),
+        airlineName: document.getElementById("airlineName").value.trim(),
+        sourceAirport: { airportId: Number(document.getElementById("sourceAirport").value) },
+        destinationAirport: { airportId: Number(document.getElementById("destinationAirport").value) },
+        departureTime: document.getElementById("departureTime").value,
+        arrivalTime: document.getElementById("arrivalTime").value,
+        price: Number(document.getElementById("price").value),
+        totalSeats: Number(document.getElementById("totalSeats").value)
+    };
+
+    if (flight.sourceAirport.airportId === flight.destinationAirport.airportId) {
+        notify("Source and destination airports must be different.", true);
+        return;
+    }
+
+    try {
+        await api(id ? `/api/flights/${id}` : "/api/flights", {
+            method: id ? "PUT" : "POST",
+            body: JSON.stringify(flight)
+        });
+        notify(id ? "Flight updated successfully!" : "Flight added successfully!");
+        hideFlightForm();
+        await viewFlights();
+    } catch (error) {
+        notify(error.message, true);
+    }
+});
+
+loadAirports();
+</script>
+</body>
+</html>

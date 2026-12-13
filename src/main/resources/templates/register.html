@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | SkyBook</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <main class="auth-page">
+        <section class="auth-card">
+            <a href="/" class="auth-brand">✈ SkyBook</a>
+            <h1>Create your account</h1>
+            <p>Register to book and manage your flights.</p>
+
+            <form id="registerForm">
+                <label for="registerName">Full name</label>
+                <input type="text" id="registerName" required
+                       placeholder="Enter your full name">
+
+                <label for="registerEmail">Email address</label>
+                <input type="email" id="registerEmail" required
+                       placeholder="Enter your email">
+
+                <label for="registerPhone">Phone number</label>
+                <input type="tel" id="registerPhone"
+                       placeholder="Enter your phone number">
+
+                <label for="registerPassword">Password</label>
+                <input type="password" id="registerPassword" required
+                       minlength="8" placeholder="Create a password">
+
+                <p id="registerMessage" class="form-message"></p>
+
+                <button type="submit" class="btn btn-primary">
+                    Create account
+                </button>
+            </form>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="/login">Log in</a>
+            </p>
+            <a href="/" class="auth-home">← Back to Home</a>
+        </section>
+    </main>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>

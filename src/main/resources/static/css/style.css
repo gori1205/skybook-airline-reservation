@@ -1,0 +1,972 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* ========================================
+   1. GLOBAL SETTINGS
+======================================== */
+
+:root {
+    --navy: #101d3a;
+    --blue: #315efb;
+    --blue-dark: #244bd5;
+    --ink: #17233f;
+    --muted: #68748b;
+    --line: #e5eaf2;
+    --paper: #f6f8fc;
+    --white: #ffffff;
+    --mint: #dff8ef;
+    --green: #087b55;
+    --red: #c12b36;
+    --shadow: 0 18px 50px rgba(24, 43, 84, 0.09);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+/* ========================================
+   2. NAVIGATION BAR
+======================================== */
+
+.site-header {
+    min-height: 82px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+    gap: 24px;
+}
+
+.brand {
+    font: 800 24px 'Manrope', sans-serif;
+    letter-spacing: -1px;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.brand-mark {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: #eaf0ff;
+    color: var(--blue);
+    font-size: 20px;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+}
+
+.main-nav a {
+    font-size: 14px;
+    color: #65718a;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    color: var(--blue);
+}
+
+.nav-cta {
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--blue);
+    padding: 12px 17px;
+    border: 1px solid #dce5ff;
+    border-radius: 12px;
+}
+
+.nav-cta span {
+    margin-left: 8px;
+}
+
+/* ========================================
+   3. HERO SECTION
+======================================== */
+
+.hero {
+    min-height: 480px;
+    margin: 0;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(10, 25, 55, 0.92),
+            rgba(15, 36, 77, 0.67)
+        ),
+        url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=2000&q=85')
+        center 48% / cover;
+
+    display: flex;
+    align-items: center;
+    padding: 70px 12%;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-copy {
+    max-width: 620px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    color: var(--blue);
+    display: block;
+    margin-bottom: 13px;
+}
+
+.eyebrow.light {
+    color: #b8cbff;
+}
+
+.hero h1,
+.page-intro h1 {
+    font: 800 clamp(42px, 6vw, 68px)/1.08 'Manrope', sans-serif;
+    letter-spacing: -3px;
+    margin: 0 0 20px;
+}
+
+.hero h1 em,
+.page-intro h1 em {
+    font-style: normal;
+    color: #a9c2ff;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #e1e8f8;
+    max-width: 500px;
+    margin: 0 0 30px;
+}
+
+.hero-stamp {
+    position: absolute;
+    right: 14%;
+    bottom: 75px;
+    border: 1px solid rgba(255,255,255,.45);
+    border-radius: 50%;
+    width: 112px;
+    height: 112px;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    transform: rotate(12deg);
+}
+
+.hero-stamp span {
+    font-size: 24px;
+}
+
+.hero-stamp small {
+    font-size: 9px;
+    letter-spacing: 2px;
+    line-height: 1.5;
+}
+
+/* ========================================
+   4. BUTTONS
+======================================== */
+
+.button,
+.btn {
+    border: 0;
+    border-radius: 12px;
+    padding: 15px 22px;
+    font: 700 14px 'DM Sans', sans-serif;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.button:hover,
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(49, 94, 251, .2);
+}
+
+.button-primary,
+.btn-primary {
+    background: var(--blue);
+    color: white;
+}
+
+.button-primary:hover,
+.btn-primary:hover {
+    background: var(--blue-dark);
+}
+
+.button-light {
+    background: white;
+    color: var(--navy);
+}
+
+.button-small {
+    padding: 10px 14px;
+    font-size: 12px;
+}
+
+.button-muted {
+    background: #edf1f7;
+    color: #46536c;
+}
+
+.button-danger {
+    background: #fff0f0;
+    color: #b42318;
+}
+
+.full-button {
+    width: 100%;
+    margin-top: 5px;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ========================================
+   5. FLIGHT SEARCH PANEL
+======================================== */
+
+.search-panel {
+    max-width: 1120px;
+    margin: -48px auto 0;
+    position: relative;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: var(--shadow);
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 23px;
+}
+
+.panel-heading h2,
+.section-heading h2 {
+    font: 800 23px 'Manrope', sans-serif;
+    margin: 0;
+    letter-spacing: -.7px;
+}
+
+.trip-tag {
+    font-size: 12px;
+    color: var(--blue);
+    background: #eff3ff;
+    padding: 10px 14px;
+    border-radius: 30px;
+    font-weight: 700;
+}
+
+.search-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1.1fr 1.2fr .7fr auto;
+    gap: 13px;
+    align-items: end;
+}
+
+.search-grid label,
+.form-card label,
+.inline-form label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #59657c;
+}
+
+.search-grid input,
+.search-grid select,
+.form-card input,
+.form-card select,
+.inline-form input {
+    width: 100%;
+    margin-top: 9px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 14px 12px;
+    background: #fbfcff;
+    color: var(--ink);
+    font: 500 13px 'DM Sans', sans-serif;
+    outline: none;
+}
+
+.search-grid input:focus,
+.search-grid select:focus,
+.form-card input:focus,
+.form-card select:focus,
+.inline-form input:focus {
+    border-color: #8da6ff;
+    box-shadow: 0 0 0 3px #edf1ff;
+}
+
+.search-submit {
+    white-space: nowrap;
+}
+
+/* ========================================
+   6. FEATURES SECTION
+======================================== */
+
+.content-section,
+.results-section {
+    max-width: 1120px;
+    margin: 75px auto;
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    gap: 20px;
+}
+
+.section-heading > p {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 340px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.feature-card,
+.form-card,
+.summary-card,
+.record-card,
+.flight-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    padding: 25px;
+    box-shadow: 0 8px 25px rgba(24, 43, 84, .035);
+}
+
+.feature-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    background: #eff3ff;
+    color: var(--blue);
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    margin-bottom: 22px;
+}
+
+.feature-card h3 {
+    font: 800 17px 'Manrope', sans-serif;
+    margin: 0 0 9px;
+}
+
+.feature-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* ========================================
+   7. FOOTER
+======================================== */
+
+.site-footer {
+    background: var(--navy);
+    color: #aebbd4;
+    padding: 30px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    font-size: 12px;
+    margin-top: 90px;
+}
+
+.footer-brand {
+    color: white;
+    font-size: 20px;
+}
+
+/* ========================================
+   8. GENERAL PAGE LAYOUT
+======================================== */
+
+.page-wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 65px 24px 10px;
+}
+
+.page-wrap.narrow {
+    max-width: 790px;
+}
+
+.page-intro {
+    margin-bottom: 30px;
+}
+
+.page-intro h1 {
+    font-size: 52px;
+    color: var(--navy);
+    margin-bottom: 12px;
+}
+
+.page-intro p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.page-search {
+    margin: 0;
+    max-width: none;
+    padding: 24px;
+}
+
+.page-wrap .search-panel {
+    margin: 0;
+}
+
+.compact-panel {
+    padding: 24px;
+}
+
+/* ========================================
+   9. FLIGHT RESULTS
+======================================== */
+
+.results-section {
+    margin: 50px auto;
+}
+
+.muted {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.flight-list,
+.record-list {
+    display: grid;
+    gap: 15px;
+}
+
+.flight-card {
+    display: grid;
+    grid-template-columns: 1.2fr 1.2fr .8fr auto;
+    align-items: center;
+    gap: 20px;
+}
+
+.flight-airline {
+    font: 800 16px 'Manrope', sans-serif;
+}
+
+.flight-number,
+.flight-meta {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.flight-price {
+    font: 800 22px 'Manrope', sans-serif;
+}
+
+.flight-price small {
+    display: block;
+    font: 500 11px 'DM Sans', sans-serif;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.flight-card .button {
+    padding: 12px 17px;
+}
+
+/* ========================================
+   10. BOOKING FORM
+======================================== */
+
+.form-card {
+    margin-top: 18px;
+}
+
+.form-card label {
+    margin-bottom: 18px;
+}
+
+.form-card input,
+.form-card select {
+    display: block;
+}
+
+.passenger-block {
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    margin: 18px 0;
+}
+
+.passenger-block h3 {
+    font: 700 14px 'Manrope', sans-serif;
+    margin: 0 0 15px;
+}
+
+.passenger-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 12px;
+}
+
+.passenger-grid label {
+    display: block;
+}
+
+.passenger-grid input,
+.passenger-grid select {
+    width: 100%;
+    margin-top: 9px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fbfcff;
+    color: var(--ink);
+}
+
+.summary-card {
+    margin-bottom: 18px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.summary-card strong {
+    color: var(--ink);
+}
+
+.success-panel {
+    background: var(--mint);
+    color: var(--green);
+    padding: 20px;
+    border-radius: 14px;
+    margin-top: 18px;
+    line-height: 1.8;
+}
+
+.success-panel label {
+    display: block;
+    margin-top: 12px;
+    font-weight: 700;
+}
+
+.success-panel select {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #b7e6d4;
+    border-radius: 10px;
+    background: white;
+}
+
+/* ========================================
+   11. MY BOOKINGS AND PAYMENTS
+======================================== */
+
+.inline-form {
+    display: flex;
+    align-items: end;
+    gap: 14px;
+}
+
+.inline-form label {
+    flex: 1;
+}
+
+.inline-form .button {
+    white-space: nowrap;
+}
+
+.record-card h3 {
+    font: 800 17px 'Manrope', sans-serif;
+    margin: 0 0 12px;
+}
+
+.record-card p {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 7px 0;
+}
+
+.record-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 16px;
+}
+
+.demo-note {
+    font-size: 12px;
+    color: #8a6430;
+    background: #fff8e9;
+    padding: 12px;
+    border-radius: 10px;
+    margin: 18px 0 0;
+}
+
+/* ========================================
+   12. MESSAGES AND EMPTY STATES
+======================================== */
+
+.form-message {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 13px 0 0;
+    min-height: 16px;
+}
+
+.form-message.error {
+    color: var(--red);
+}
+
+.form-message.success {
+    color: var(--green);
+}
+
+.empty-state {
+    padding: 35px;
+    text-align: center;
+    border: 1px dashed #ccd5e5;
+    border-radius: 15px;
+    color: var(--muted);
+    background: white;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ========================================
+   13. LOGIN AND REGISTRATION
+======================================== */
+
+.auth-page {
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    background:
+        radial-gradient(circle at top left, #eaf0ff, transparent 45%),
+        var(--paper);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 460px;
+    background: white;
+    padding: 38px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+.auth-brand {
+    display: inline-block;
+    margin-bottom: 25px;
+    color: var(--blue);
+    font: 800 25px 'Manrope', sans-serif;
+}
+
+.auth-card h1 {
+    font: 800 30px 'Manrope', sans-serif;
+    margin: 0 0 8px;
+    color: var(--navy);
+}
+
+.auth-card > p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.auth-card label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fbfcff;
+    color: var(--ink);
+    font-size: 14px;
+    outline: none;
+    margin-top: 8px;
+}
+
+.auth-card input:focus {
+    border-color: #8da6ff;
+    box-shadow: 0 0 0 3px #edf1ff;
+}
+
+.auth-card button {
+    width: 100%;
+    margin-top: 8px;
+    cursor: pointer;
+}
+
+.auth-switch {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.auth-switch a,
+.auth-home {
+    color: var(--blue);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.auth-switch a:hover,
+.auth-home:hover {
+    text-decoration: underline;
+}
+
+.auth-home {
+    display: block;
+    text-align: center;
+    margin-top: 18px;
+    font-size: 13px;
+}
+
+/* ========================================
+   14. RESPONSIVE TABLET DESIGN
+======================================== */
+
+@media (max-width: 900px) {
+
+    .site-header {
+        padding: 0 4%;
+    }
+
+    .main-nav {
+        gap: 16px;
+    }
+
+    .search-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .search-submit {
+        width: 100%;
+    }
+
+    .content-section,
+    .results-section {
+        margin-left: 24px;
+        margin-right: 24px;
+    }
+
+    .hero {
+        padding: 65px 8%;
+    }
+
+    .flight-card {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .site-footer {
+        flex-wrap: wrap;
+    }
+}
+
+/* ========================================
+   15. RESPONSIVE MOBILE DESIGN
+======================================== */
+
+@media (max-width: 620px) {
+
+    .site-header {
+        min-height: auto;
+        padding: 16px 5%;
+        flex-wrap: wrap;
+    }
+
+    .main-nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .main-nav a {
+        font-size: 12px;
+    }
+
+    .nav-cta {
+        padding: 9px 11px;
+        font-size: 11px;
+    }
+
+    .brand {
+        font-size: 21px;
+    }
+
+    .hero {
+        min-height: 410px;
+        padding: 55px 7%;
+    }
+
+    .hero h1 {
+        font-size: 46px;
+    }
+
+    .hero-stamp {
+        right: 8%;
+        bottom: 25px;
+        width: 78px;
+        height: 78px;
+    }
+
+    .hero-stamp small {
+        font-size: 7px;
+    }
+
+    .search-panel {
+        margin: -25px 14px 0;
+        padding: 20px;
+    }
+
+    .panel-heading {
+        align-items: start;
+        gap: 10px;
+    }
+
+    .panel-heading h2 {
+        font-size: 19px;
+    }
+
+    .trip-tag {
+        font-size: 10px;
+    }
+
+    .search-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .content-section,
+    .results-section {
+        margin: 55px 16px;
+    }
+
+    .section-heading {
+        align-items: start;
+        flex-direction: column;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-wrap {
+        padding: 45px 16px 5px;
+    }
+
+    .page-intro h1 {
+        font-size: 42px;
+    }
+
+    .flight-card {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .inline-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .passenger-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .site-footer {
+        margin-top: 55px;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .page-search {
+        padding: 18px;
+    }
+
+    .auth-card {
+        padding: 25px 20px;
+    }
+
+    .auth-card h1 {
+        font-size: 25px;
+    }
+}
